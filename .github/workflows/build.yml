@@ -24,6 +24,7 @@ jobs:
           cp app.gradle.kts app/build.gradle.kts
           cp AndroidManifest.xml app/src/main/AndroidManifest.xml
           cp *.kt app/src/main/java/com/futura/launcher/
+          sed -i 's/setTheme/chooseTheme/g; s/setDock/chooseDock/g; s/set24h/choose24h/g' app/src/main/java/com/futura/launcher/*.kt
       - name: Build
         shell: bash
         run: gradle assembleRelease --no-daemon 2>&1 | tee build.log
